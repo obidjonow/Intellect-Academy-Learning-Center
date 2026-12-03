@@ -92,7 +92,7 @@ export const TR = {
   "f.ment": ["Mental arifmetika", "Ментальная арифметика", "Mental arithmetic"],
   "f.mat": ["Matematika", "Математика", "Mathematics"],
   "f.ru": ["Rus tili", "Русский", "Russian"],
-  "f.kid": ["Maktabgacha", "Дошкольное", "Preschool"],
+  "f.kid": ["Maktabgacha ta'lim", "Дошкольное образование", "Preschool Education"],
   "edu.tsuos": ["Toshkent davlat sharqshunoslik universiteti", "Ташкентский государственный университет востоковедения", "Tashkent State University of Oriental Studies"],
   "edu.law": ["Oliy ma’lumotli, yuridik", "Высшее образование, юриспруденция", "Higher education, law"],
   "edu.econ": ["Iqtisodiyot va xalqaro munosabatlar", "Экономика и международные отношения", "Economics and international relations"],

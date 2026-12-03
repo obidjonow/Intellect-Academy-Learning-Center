@@ -22,7 +22,7 @@ const Teachers = () => {
 
   const director = TEACHERS.find((x) => x.director);
   const team = useMemo(
-    () => TEACHERS.filter((x) => !x.director && (filter === "all" || x.s === filter)),
+    () => TEACHERS.filter((x) => filter === "all" || x.s === filter),
     [filter]
   );
   const visible = expanded ? team : team.slice(0, INITIAL_COUNT);
