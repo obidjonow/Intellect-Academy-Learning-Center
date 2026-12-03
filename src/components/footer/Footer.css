@@ -1,0 +1,16 @@
+.ft { background: linear-gradient(135deg, #1b1f5c, var(--primary-dark)); color: #c9cdf0; padding: 60px 0 20px; margin-top: 40px; }
+.ft-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; }
+.ft-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ft-brand img { height: 52px; background: #fff; border-radius: 14px; padding: 4px; }
+.ft-brand h3 { color: #fff; font-size: 1.1rem; } .ft-brand p { color: #aab0e6; font-size: 0.8rem; }
+.ft-desc { color: #c9cdf0; font-size: 0.9rem; max-width: 420px; }
+.ft-soc { display: flex; gap: 10px; margin-top: 18px; }
+.ft-soc a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 18px; transition: 0.25s; }
+.ft-soc a:hover { background: var(--accent); transform: translateY(-3px); }
+.ft h4 { color: #fff; margin-bottom: 14px; font-size: 1rem; }
+.ft-grid > div > a { display: block; color: #c9cdf0; text-decoration: none; padding: 4px 0; font-size: 0.92rem; transition: 0.2s; }
+.ft-grid > div > a:hover { color: #ffb35c; padding-left: 6px; }
+.ft-copy { border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 36px; padding-top: 18px; font-size: 0.82rem; color: #aab0e6; }
+.ft-fab { position: fixed; right: 18px; bottom: 18px; z-index: 900; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; color: #fff; background: linear-gradient(135deg, var(--accent), #ff9a2e); box-shadow: 0 12px 30px rgba(245, 124, 0, 0.5); animation: ftPulse 2.4s infinite; }
+@keyframes ftPulse { 0% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.55); } 100% { box-shadow: 0 0 0 22px rgba(245, 124, 0, 0); } }
+@media (max-width: 800px) { .ft-grid { grid-template-columns: 1fr; } .ft-fab { width: 50px; height: 50px; } }

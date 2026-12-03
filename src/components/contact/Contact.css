@@ -1,0 +1,19 @@
+.ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.ct-list { display: grid; gap: 14px; }
+.ct-card { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; text-decoration: none; color: inherit; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+a.ct-card:hover { transform: translateX(8px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(59, 63, 153, 0.14); }
+.ct-ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 20px; color: #fff; background: linear-gradient(135deg, var(--primary), #5a6be0); }
+.ct-support .ct-ic { background: linear-gradient(135deg, var(--accent), #ff9a2e); }
+.ct-card b { color: var(--text); font-size: 0.98rem; }
+.ct-card p { font-size: 0.9rem; line-height: 1.5; }
+.ct-form { background: #fff; border: 1px solid var(--border); border-radius: 30px; padding: 34px; display: grid; gap: 16px; box-shadow: 0 24px 60px rgba(59, 63, 153, 0.14); }
+.ct-form img { height: 64px; width: auto; margin: 0 auto; display: block; }
+.ct-form h3 { text-align: center; font-size: 1.4rem; color: var(--primary); }
+.ct-form label { display: grid; gap: 6px; font-weight: 700; font-size: 0.82rem; color: var(--text); }
+.ct-form input, .ct-form select { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: #f8fafc; font: 500 0.95rem Poppins, sans-serif; color: var(--text); width: 100%; transition: 0.25s; }
+.ct-form input:focus, .ct-form select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 63, 153, 0.12); background: #fff; }
+.ct-form .sx-btn { justify-content: center; width: 100%; }
+.ct-form small { text-align: center; color: var(--muted); font-size: 0.78rem; }
+.ct-err { background: rgba(220, 38, 38, 0.08); color: #b91c1c; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
+@media (max-width: 900px) { .ct-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ct-form { padding: 24px 20px; } }

@@ -1,0 +1,57 @@
+.res-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 36px; }
+.res-stat {
+  text-align: center; padding: 26px 14px; border-radius: 24px; background: #fff; border: 1px solid var(--border);
+  box-shadow: 0 12px 34px rgba(59, 63, 153, 0.08); position: relative; overflow: hidden;
+}
+.res-stat::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+.res-stat b { display: block; font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.1; color: var(--primary); }
+.res-stat span { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.res-card { background: #fff; border: 1px solid var(--border); border-radius: 28px; overflow: hidden; box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06); transition: transform 0.35s, box-shadow 0.35s; }
+.res-card:hover { transform: translateY(-8px); box-shadow: 0 26px 54px rgba(59, 63, 153, 0.18); }
+.res-art { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 18px; background: linear-gradient(135deg, #1b1f5c, var(--primary)); position: relative; overflow: hidden; }
+.res-art::before, .res-art::after { content: ""; position: absolute; border-radius: 50%; background: var(--accent); opacity: 0.2; }
+.res-art::before { width: 160px; height: 160px; right: -50px; top: -60px; }
+.res-art::after { width: 110px; height: 110px; left: -40px; bottom: -40px; background: #fff; opacity: 0.08; }
+.res-art svg { width: 100%; height: 100%; position: relative; z-index: 1; transition: transform 0.5s; }
+.res-card:hover .res-art svg { transform: scale(1.05); }
+.art-blink { animation: artBlink 1s steps(2) infinite; }
+@keyframes artBlink { 50% { opacity: 0; } }
+.res-info { padding: 22px 24px 26px; }
+.res-info h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+.res-info p { font-size: 0.92rem; }
+
+/* IELTS katta karta */
+.res-ielts { grid-column: span 2; display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: center; padding: 30px; color: #fff; background: linear-gradient(135deg, #1b1f5c, var(--primary)); position: relative; }
+.res-ielts::after { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; background: var(--accent); opacity: 0.18; right: -70px; top: -90px; pointer-events: none; }
+.res-gauge svg { width: 100%; max-width: 220px; display: block; margin: 0 auto; }
+.res-ielts-info { position: relative; z-index: 1; }
+.res-ielts h3 { color: #fff; font-size: 1.35rem; margin: 8px 0; }
+.res-ielts p { color: #c9cdf0; font-size: 0.92rem; }
+.res-pill { display: inline-block; padding: 4px 14px; border-radius: 100px; background: rgba(255, 179, 92, 0.2); color: #ffd09a; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.08em; }
+.res-bars { display: grid; gap: 12px; margin-top: 18px; }
+.res-bar-top { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+.res-bar-top b { color: #ffd09a; }
+.res-bar-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.res-bar-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffb35c, #f57c00); }
+
+/* Yakuniy banner */
+.res-cta { margin-top: 36px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 30px 40px; border-radius: 32px; background: linear-gradient(120deg, var(--primary-dark), var(--primary)); color: #fff; box-shadow: 0 26px 60px rgba(59, 63, 153, 0.28); }
+.res-cta-art svg { width: 100%; max-width: 200px; display: block; margin: 0 auto; animation: ctaFloat 4s ease-in-out infinite; }
+@keyframes ctaFloat { 50% { transform: translateY(-10px); } }
+.res-cta h3 { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; color: #fff; margin-bottom: 8px; }
+.res-cta p { color: #c9cdf0; margin-bottom: 18px; max-width: 520px; }
+
+@media (max-width: 960px) {
+  .res-grid { grid-template-columns: repeat(2, 1fr); }
+  .res-ielts { grid-column: span 2; }
+}
+@media (max-width: 700px) {
+  .res-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .res-grid { grid-template-columns: 1fr; }
+  .res-ielts { grid-column: auto; grid-template-columns: 1fr; padding: 24px; }
+  .res-cta { grid-template-columns: 1fr; text-align: center; padding: 28px 22px; }
+  .res-cta p { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .art-blink, .res-cta-art svg { animation: none; } }

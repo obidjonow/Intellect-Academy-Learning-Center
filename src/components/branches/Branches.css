@@ -1,0 +1,173 @@
+:root {
+  --primary: #376fff;
+  --accent: #1a5bff;
+  --text-muted: #555555;
+}
+
+/* ========================= */
+/* SECTION */
+.branches-map-section {
+  padding: 80px 0px;
+  background: #ffffff; /* 🔥 white */
+  text-align: center;
+}
+
+/* ========================= */
+/* TITLE (About h2 bilan mos) */
+.branches-map-title {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 60px;
+}
+
+.branches-map-title span {
+  color: var(--accent);
+}
+
+/* ========================= */
+/* CONTAINER */
+.branches-container {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* ================= */
+/* MAP */
+.branches-map {
+  flex: 2;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= */
+/* IMAGES */
+.branches-images {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.branch-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: all 0.4s ease;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.branch-image:hover {
+  transform: scale(1.03);
+}
+
+/* ================= */
+/* POPUP */
+.popup-content h3 {
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.popup-content p {
+  margin: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+/* ========================= */
+/* TABLET */
+@media (max-width: 1024px) {
+  .branches-container {
+    flex-direction: column;
+  }
+
+  .branches-map {
+    height: 360px;
+    width: 100%;
+  }
+
+  .branches-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .branch-image {
+    height: 170px;
+  }
+
+  /* Title responsive */
+  .branches-map-title {
+    font-size: 36px;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+@media (max-width: 768px) {
+  .branches-map-section {
+    padding: 70px 20px;
+  }
+
+  /* Title responsive */
+  .branches-map-title {
+    font-size: 32px; /* About h2 bilan moslashgan */
+  }
+
+  .branches-map {
+    height: 280px;
+  }
+
+  .branches-images {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .branch-image {
+    height: 110px;
+  }
+}
+
+/* ========================= */
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .branches-map {
+    height: 240px;
+  }
+
+  .branches-images {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-image {
+    height: 140px;
+  }
+
+  /* Title responsive */
+  .branches-map-title {
+    font-size: 35px;
+  }
+}
+/* ===== Filial kartalari ===== */
+.branch-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 40px; }
+.branch-card { display: grid; grid-template-columns: 1fr 1.1fr; background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 26px; overflow: hidden; box-shadow: 0 14px 40px rgba(59, 63, 153, 0.1); transition: transform 0.35s, box-shadow 0.35s; }
+.branch-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(59, 63, 153, 0.18); }
+.branch-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+.branch-card-body { padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.branch-card-body h3 { color: #3b3f99; font-size: 1.15rem; }
+.branch-card-body p { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.branch-card-body p svg { color: #f57c00; flex: none; }
+.branch-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.branch-card-actions a { text-decoration: none; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; color: #fff; background: #3b3f99; transition: 0.25s; }
+.branch-card-actions a.alt { background: rgba(59, 63, 153, 0.08); color: #3b3f99; }
+.branch-card-actions a:hover { transform: translateY(-2px); }
+@media (max-width: 640px) { .branch-card { grid-template-columns: 1fr; } .branch-card img { min-height: 190px; max-height: 240px; } }

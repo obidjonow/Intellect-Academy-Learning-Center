@@ -1,0 +1,21 @@
+/* Yangi bo‘limlar uchun umumiy uslub (sx- prefiksi boshqa CSS bilan to‘qnashmaslik uchun) */
+.sx { padding: 90px 0; position: relative; overflow: hidden; }
+.sx.soft { background: linear-gradient(180deg, var(--bg-soft), #fff); }
+.sx-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+.sx-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 100px;
+  background: rgba(59, 63, 153, 0.06); border: 1px solid rgba(59, 63, 153, 0.1);
+  color: var(--primary); font-size: 0.875rem; font-weight: 700; margin-bottom: 18px;
+}
+.sx-head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+.sx-head h2 span { color: var(--accent); }
+.sx-head p { font-size: 1.02rem; }
+.sx-btn {
+  display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; text-decoration: none;
+  padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 12px 28px rgba(59, 63, 153, 0.28); transition: 0.3s ease;
+}
+.sx-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(59, 63, 153, 0.36); }
+.sx-btn.accent { background: linear-gradient(135deg, var(--accent), #ff9a2e); box-shadow: 0 12px 28px rgba(245, 124, 0, 0.32); }
+@media (max-width: 640px) { .sx { padding: 60px 0; } .sx-head { margin-bottom: 32px; } }

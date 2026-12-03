@@ -1,0 +1,285 @@
+/* ==========================================================================
+   NAVBAR — premium, bir qatorda turadigan, har qanday ekranga moslashadigan
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-h, 80px);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  z-index: 1000;
+  transition: height 0.4s var(--ease, ease), background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+/* Skroll bo'lgandagi holat: shisha (glass) effekti */
+.navbar.scrolled {
+  height: 68px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+}
+
+/* Menyu ochiq turganda navbar oq fonda turadi */
+.navbar.menu-is-open {
+  background: #fff !important;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.navbar .nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 32px);
+  width: 100%;
+  max-width: 1600px;
+  padding-inline: clamp(16px, 3vw, 40px);
+  margin-inline: auto;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  text-decoration: none;
+  z-index: 1001;
+}
+.logo img {
+  height: 44px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+.logo:hover img { transform: rotate(-4deg) scale(1.05); }
+.logo-text { white-space: nowrap; }
+.logo-text h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--dark, #0f172a);
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+.logo-text p {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  margin-top: 2px;
+}
+
+/* ===== MENYU (desktop) ===== */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nav-links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.5vw, 8px);
+}
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 9px clamp(10px, 1.1vw, 16px);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: translateX(-50%);
+  transition: width 0.3s var(--ease, ease);
+}
+.nav-link:hover { color: var(--primary); background: rgba(59, 63, 153, 0.06); }
+.nav-link:hover::after,
+.nav-link.is-active::after { width: 22px; }
+.nav-link.is-active { color: var(--primary); }
+
+.mobile-extra { display: none; }
+
+/* ===== O'NG TOMON (desktop) ===== */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.phone-link {
+  display: none; /* faqat juda keng ekranda ko'rinadi */
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--dark, #0f172a);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.phone-link svg { color: var(--accent); font-size: 1.1rem; flex: none; }
+.phone-link:hover { color: var(--primary); }
+
+.navbar .nav-cta {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 0.88rem;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+
+.burger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: rgba(59, 63, 153, 0.07);
+  border: none;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  color: var(--dark, #0f172a);
+  cursor: pointer;
+  z-index: 1001;
+  transition: background 0.25s ease;
+}
+.burger-btn:hover { background: rgba(59, 63, 153, 0.14); }
+
+/* ===== TIL TANLASH ===== */
+.lang-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.25s;
+}
+.lang-select:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 22px rgba(59, 63, 153, 0.16);
+}
+.lang-select select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding-right: 2px;
+}
+
+/* Juda keng ekran: telefon raqami ham ko'rinadi */
+@media (min-width: 1700px) {
+  .navbar:not(.compact) .phone-link { display: flex; }
+}
+
+/* ==========================================================================
+   TEPADAN TUSHUVCHI MOBIL MENYU (planshet va telefon)
+   ========================================================================== */
+/* Ixcham rejim (JS tilga va kenglikka qarab .compact klassini qo‘yadi) */
+.navbar.compact .burger-btn { display: flex; }
+
+.navbar.compact .nav-actions { display: none; }
+
+.navbar.compact .nav-menu {
+    position: fixed;
+    top: -110vh;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 48px;
+    gap: 34px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    transition: top 0.5s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+.navbar.compact .nav-menu.active { top: 0; opacity: 1; visibility: visible; }
+
+.navbar.compact .nav-links-wrapper { flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+
+.navbar.compact .nav-link {
+    font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+    font-weight: 700;
+    padding: 12px 26px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: transform 0.4s ease, opacity 0.4s ease, color 0.25s ease, background 0.25s ease;
+  }
+
+.navbar.compact .nav-menu.active .nav-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(0.08s * var(--i) + 0.2s), calc(0.08s * var(--i) + 0.2s), 0s, 0s;
+  }
+
+.navbar.compact .nav-link::after { display: none; }
+
+.navbar.compact .nav-link.is-active { background: rgba(59, 63, 153, 0.08); }
+
+.navbar.compact .mobile-extra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 340px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease 0.6s, transform 0.5s ease 0.6s;
+  }
+
+.navbar.compact .nav-menu.active .mobile-extra { opacity: 1; transform: translateY(0); }
+
+.navbar.compact .mobile-extra .lang-select { width: 100%; justify-content: center; height: 52px; }
+
+.navbar.compact .mobile-extra .phone-link { display: flex; font-size: 1.1rem; }
+
+.navbar.compact .nav-cta-mobile { width: 100%; height: 54px; font-size: 1rem; border-radius: 16px; }
+
+
+@media (max-width: 480px) {
+  .logo img { height: 38px; }
+  .logo-text h3 { font-size: 1rem; }
+  .logo-text p { font-size: 0.62rem; letter-spacing: 0.6px; }
+  .burger-btn { width: 42px; height: 42px; }
+}
+@media (max-width: 360px) {
+  .logo-text p { display: none; }
+}

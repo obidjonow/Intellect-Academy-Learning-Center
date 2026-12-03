@@ -1,0 +1,212 @@
+/* ==========================================================================
+   PREMIUM QATLAM — index.css dan KEYIN ulanadi (main.jsx da oxirgi import).
+   Vazifasi: yagona dizayn tokenlari, to‘g‘ri chetlar (padding), yagona shrift,
+   silliq o‘lchamlar va har bir ekranga mukammal moslashuv.
+   ========================================================================== */
+
+/* ---------- 1. TOKENLAR ---------- */
+:root {
+  --primary: #3b3f99;
+  --primary-dark: #2e327d;
+  --primary-light: #5a60d6;
+  --accent: #f57c00;
+  --accent-light: #ffb347;
+  --dark: #0f172a;
+  --text: #0f172a;
+  --muted: #64748b;
+  --text-muted: #64748b;
+  --bg-soft: #f6f7fb;
+  --border: rgba(15, 23, 42, 0.08);
+  --nav-h: 80px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(16px, 4.5vw, 48px);
+  --section-y: clamp(64px, 9vw, 120px);
+  --shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 20px 50px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 30px 80px rgba(15, 23, 42, 0.14);
+}
+
+/* ---------- 2. ASOS ---------- */
+html {
+  scroll-padding-top: 0; /* bo‘lim tepasidagi bo‘sh joyni section[id] { scroll-margin-top } beradi */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+/* Hero.css dagi `* { font-family: Inter }` o‘rniga bitta shrift butun saytga */
+*, *::before, *::after { font-family: inherit; }
+button, input, select, textarea { font-family: inherit !important; }
+
+img, video, svg { max-width: 100%; }
+::selection { background: rgba(245, 124, 0, 0.22); }
+:focus-visible { outline: 3px solid rgba(59, 63, 153, 0.35); outline-offset: 3px; border-radius: 6px; }
+section[id] { scroll-margin-top: calc(var(--nav-h) - 10px); }
+
+/* Chiroyli skroll chizig‘i */
+html { scrollbar-width: thin; scrollbar-color: #b6b9e6 transparent; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: #b6b9e6; border-radius: 10px; border: 2px solid #fff; }
+
+/* ---------- 3. CHETLAR (eng muhim to‘g‘rilash) ---------- */
+/* Avval .container telefonda chetlarsiz qolib, matn ekran chetiga yopishardi */
+.container {
+  width: 100%;
+  max-width: 1300px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.about-container,
+.branches-container { padding-inline: var(--gutter); max-width: 1300px; }
+.reviews { padding-inline: 0; }
+.branches-map-section { padding-inline: 0 !important; }
+
+/* ---------- 4. BO‘LIMLAR RITMI VA SARLAVHALAR ---------- */
+.about,
+.courses,
+.branches-map-section,
+.reviews,
+.sx { padding-block: var(--section-y); }
+
+.courses-title,
+.branches-map-title,
+.reviews-title {
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.about-left h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
+.sx-head h2 { letter-spacing: -0.02em; }
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 36px) 0 clamp(48px, 7vw, 90px);
+}
+.hero-container { gap: clamp(16px, 3vw, 48px); }
+.hero-content h1 {
+  font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.hero-content p { font-size: clamp(1rem, 1.3vw, 1.15rem); max-width: 600px; }
+.buttons { flex-wrap: wrap; }
+.primary-btn, .secondary-btn { white-space: nowrap; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.stat { min-width: 0; padding: 14px 14px; gap: 10px; }
+.stat > div { min-width: 0; }
+.stat span { white-space: normal; overflow-wrap: anywhere; hyphens: auto; font-size: 0.8rem; line-height: 1.3; }
+.stat-icon { flex: none; }
+
+.image-wrapper img { max-width: min(440px, 100%); }
+
+@media (max-width: 1280px) and (min-width: 1151px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; padding-top: 26px; }
+}
+@media (max-width: 768px) {
+  .hero-content p { line-height: 1.7; }
+  .buttons { margin-top: 28px; }
+  .stat { padding: 12px 14px; gap: 10px; }
+  .stat-icon { padding: 8px; font-size: 1.25rem; }
+  .stat h3 { font-size: 1.2rem; }
+}
+@media (max-width: 400px) {
+  .stats { gap: 10px; }
+  .stat { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- 6. ABOUT ---------- */
+.about-container { gap: clamp(36px, 6vw, 80px); }
+.card h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+@media (max-width: 1024px) {
+  .about-left { text-align: center; }
+  .about-left .badge { margin-inline: auto; }
+  .right { display: flex !important; }
+  .imageBox { max-width: min(420px, 100%); }
+  .tag { font-size: 11.5px; padding: 8px 10px; }
+  .t1 { left: -8px; } .t2 { right: -8px; } .t3 { left: -4px; }
+}
+@media (max-width: 768px) {
+  .about { padding-block: var(--section-y); }
+  .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { padding: 14px; gap: 10px; }
+  .icon { width: 38px; height: 38px; font-size: 17px; }
+  .card h4 { font-size: 1.3rem; }
+  .card .desc { font-size: 11.5px; }
+}
+@media (max-width: 460px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 7. KURSLAR ---------- */
+.courses-wrapper { gap: clamp(24px, 4vw, 48px); align-items: center; }
+.courses-image { width: clamp(260px, 32vw, 400px); }
+.course-item { padding: 14px 20px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(59, 63, 153, 0.08); }
+@media (max-width: 1024px) {
+  .courses-image { width: min(70%, 380px); margin-bottom: 8px; }
+  .courses-list { width: 100%; }
+}
+@media (max-width: 480px) {
+  .course-item { padding: 12px 14px; gap: 10px; }
+  .courses-image { width: 78%; }
+}
+
+/* ---------- 8. FILIALLAR ---------- */
+.branches-container { gap: clamp(20px, 3vw, 40px); }
+@media (max-width: 768px) {
+  .branches-map { height: 300px; }
+  .branch-image { height: 130px; }
+}
+@media (max-width: 480px) {
+  .branches-images { grid-template-columns: 1fr !important; }
+  .branch-image { height: 170px; }
+}
+
+/* ---------- 9. FIKRLAR ---------- */
+.reviews-grid { gap: clamp(16px, 2.5vw, 32px); }
+.review-card { padding: clamp(22px, 3vw, 32px); }
+
+/* ---------- 10. YANGI BO‘LIMLAR: telefon uchun ---------- */
+@media (max-width: 640px) {
+  .sx-head p { font-size: 0.95rem; }
+  .sx-btn { width: 100%; justify-content: center; }
+}
+
+/* Planshetda filial va "qadam" kartalari qisilib ketmasligi uchun */
+.faq-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) {
+  .faq-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branch-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .faq-steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- 11. FOOTER / SUZUVCHI TUGMA: xavfsiz zonalar ---------- */
+.ft { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.ft-fab { right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- 12. KATTA EKRANLAR ---------- */
+@media (min-width: 1700px) {
+  html { font-size: 17px; }
+}
+
+/* ---------- 13. HARAKATNI KAMAYTIRISH ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
