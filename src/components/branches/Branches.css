@@ -1,173 +1,501 @@
-:root {
-  --primary: #376fff;
-  --accent: #1a5bff;
-  --text-muted: #555555;
-}
-
 /* ========================= */
 /* SECTION */
 .branches-map-section {
-  padding: 80px 0px;
-  background: #ffffff; /* 🔥 white */
+  padding: 80px 0;
+  background: #ffffff;
   text-align: center;
 }
 
-/* ========================= */
-/* TITLE (About h2 bilan mos) */
 .branches-map-title {
   font-size: 42px;
   font-weight: 900;
   color: var(--primary);
-  margin-bottom: 60px;
+  margin-bottom: 50px;
 }
-
-.branches-map-title span {
-  color: var(--accent);
-}
+.branches-map-title span { color: var(--accent); }
 
 /* ========================= */
-/* CONTAINER */
+/* BINO RASMLARI (2 tasi yonma-yon) */
 .branches-container {
-  display: flex;
   max-width: 1200px;
   margin: 0 auto;
-  gap: 40px;
-  align-items: stretch;
-  flex-wrap: wrap;
+  padding-inline: var(--gutter, 20px);
 }
-
-/* ================= */
-/* MAP */
-.branches-map {
-  flex: 2;
-  height: 500px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
-}
-
-/* ================= */
-/* IMAGES */
 .branches-images {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-
 .branch-image {
   width: 100%;
-  height: 240px;
+  height: clamp(200px, 26vw, 320px);
   object-fit: cover;
-  border-radius: 18px;
-  transition: all 0.4s ease;
+  border-radius: 22px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
 }
-
-.branch-image:hover {
-  transform: scale(1.03);
-}
-
-/* ================= */
-/* POPUP */
-.popup-content h3 {
-  margin-bottom: 8px;
-  color: var(--primary);
-}
-
-.popup-content p {
-  margin: 3px 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-muted);
-}
+.branch-image:hover { transform: scale(1.02); }
 
 /* ========================= */
-/* TABLET */
-@media (max-width: 1024px) {
-  .branches-container {
-    flex-direction: column;
-  }
-
-  .branches-map {
-    height: 360px;
-    width: 100%;
-  }
-
-  .branches-images {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-
-  .branch-image {
-    height: 170px;
-  }
-
-  /* Title responsive */
-  .branches-map-title {
-    font-size: 36px;
-  }
+/* FILIAL KARTALARI */
+.branch-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  max-width: 1200px;
 }
+/* .container (Hero.css) margin: 0 auto bergani uchun, ustunlik uchun aniqroq selektor */
+.branches-map-section .branch-cards { margin: 36px auto 0; }
 
-/* ========================= */
-/* MOBILE */
-@media (max-width: 768px) {
-  .branches-map-section {
-    padding: 70px 20px;
-  }
-
-  /* Title responsive */
-  .branches-map-title {
-    font-size: 32px; /* About h2 bilan moslashgan */
-  }
-
-  .branches-map {
-    height: 280px;
-  }
-
-  .branches-images {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .branch-image {
-    height: 110px;
-  }
+.branch-card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(59, 63, 153, 0.1);
+  transition: transform 0.35s, box-shadow 0.35s;
 }
-
-/* ========================= */
-/* SMALL MOBILE */
-@media (max-width: 480px) {
-  .branches-map {
-    height: 240px;
-  }
-
-  .branches-images {
-    grid-template-columns: 1fr;
-  }
-
-  .branch-image {
-    height: 140px;
-  }
-
-  /* Title responsive */
-  .branches-map-title {
-    font-size: 35px;
-  }
-}
-/* ===== Filial kartalari ===== */
-.branch-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 40px; }
-.branch-card { display: grid; grid-template-columns: 1fr 1.1fr; background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 26px; overflow: hidden; box-shadow: 0 14px 40px rgba(59, 63, 153, 0.1); transition: transform 0.35s, box-shadow 0.35s; }
 .branch-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(59, 63, 153, 0.18); }
 .branch-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
 .branch-card-body { padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 .branch-card-body h3 { color: #3b3f99; font-size: 1.15rem; }
-.branch-card-body p { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.branch-card-body p { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--muted, #64748b); }
 .branch-card-body p svg { color: #f57c00; flex: none; }
 .branch-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.branch-card-actions a { text-decoration: none; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; color: #fff; background: #3b3f99; transition: 0.25s; }
+.branch-card-actions a,
+.branch-card-actions button {
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  background: #3b3f99;
+  transition: 0.25s;
+}
 .branch-card-actions a.alt { background: rgba(59, 63, 153, 0.08); color: #3b3f99; }
-.branch-card-actions a:hover { transform: translateY(-2px); }
-@media (max-width: 640px) { .branch-card { grid-template-columns: 1fr; } .branch-card img { min-height: 190px; max-height: 240px; } }
+.branch-card-actions a:hover,
+.branch-card-actions button:hover { transform: translateY(-2px); }
+
+/* ========================= */
+/* XARITA OYNASI */
+.map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 14, 40, 0.75);
+  backdrop-filter: blur(6px);
+  text-align: left;
+}
+.map-modal-box {
+  width: min(960px, 100%);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45);
+}
+.map-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 16px;
+}
+.map-modal-head h3 { color: #3b3f99; font-size: 1.25rem; margin-bottom: 4px; }
+.map-modal-head p { display: flex; gap: 8px; align-items: center; color: var(--muted, #64748b); font-size: 0.92rem; }
+.map-modal-head p svg { color: #f57c00; flex: none; }
+.map-modal-close {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  cursor: pointer;
+  color: #3b3f99;
+  background: rgba(59, 63, 153, 0.08);
+  transition: 0.25s;
+}
+.map-modal-close:hover { background: #f57c00; color: #fff; }
+.map-modal-frame { width: 100%; height: min(56vh, 520px); border: 0; background: #eef0fb; }
+.map-modal-actions { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px 24px 22px; }
+.map-modal-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, #3b3f99, #5a60d6);
+  box-shadow: 0 10px 24px rgba(59, 63, 153, 0.28);
+  transition: 0.25s;
+}
+.map-modal-actions a.alt { background: rgba(59, 63, 153, 0.08); color: #3b3f99; box-shadow: none; }
+.map-modal-actions a:hover { transform: translateY(-2px); }
+
+/* ========================= */
+/* PLANSHET / TELEFON */
+@media (max-width: 1000px) {
+  .branch-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .branches-map-section { padding: 60px 0; }
+  .branches-map-title { font-size: 32px; margin-bottom: 32px; }
+  .branches-images { gap: 12px; }
+  .branch-image { border-radius: 16px; }
+}
+@media (max-width: 560px) {
+  .branches-images { grid-template-columns: 1fr; }
+  .branch-card { grid-template-columns: 1fr; }
+  .branch-card img { min-height: 190px; max-height: 240px; }
+  .map-modal { padding: 0; align-items: end; }
+  .map-modal-box { border-radius: 24px 24px 0 0; max-height: 96vh; }
+  .map-modal-frame { height: 52vh; }
+  .map-modal-head { padding: 18px 18px 12px; }
+  .map-modal-actions { padding: 14px 18px 22px; }
+  .map-modal-actions a { flex: 1 1 100%; justify-content: center; }
+}
+
+.branch-card-image {
+  width: 45%;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.branch-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.branch-image-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+}
+
+.branch-image-controls button {
+  border: none;
+  background: #393b91;
+  color: white;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.branch-image-controls button:hover {
+  background: #f39200;
+}
+
+.branch-image-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.branch-image-dots span {
+  width: 7px;
+  height: 7px;
+  background: #bbb;
+  border-radius: 50%;
+}
+
+.branch-image-dots span.active {
+  background: #393b91;
+  transform: scale(1.3);
+}
+
+.branch-cards {
+  max-width: 1550px;
+  width: 96%;
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.branch-card {
+  min-height: 460px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.09);
+}
+
+/* Rasmlar kichikroq */
+.branch-card-image {
+  width: 43%;
+  min-width: 43%;
+  height: 460px;
+  position: relative;
+  overflow: hidden;
+}
+
+.branch-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Kartochkaning ichki qismi kattaroq */
+.branch-card-body {
+  width: 57%;
+  flex: 1;
+  padding: 40px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+
+.branch-card-body h3 {
+  font-size: 29px;
+}
+
+.branch-card-body p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.branch-card-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.branch-card-actions button,
+.branch-card-actions a {
+  font-size: 16px;
+  padding: 15px 22px;
+}
+
+/* Slider */
+.branch-image-controls {
+  bottom: 18px;
+  gap: 12px;
+}
+
+@media (max-width: 1100px) {
+  .branch-cards {
+    grid-template-columns: 1fr;
+    max-width: 850px;
+  }
+}
+
+@media (max-width: 600px) {
+  .branch-card {
+    flex-direction: column;
+  }
+
+  .branch-card-image {
+    width: 100%;
+    min-width: 100%;
+    height: 300px;
+  }
+
+  .branch-card-body {
+    padding: 30px;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Kichik noutbuk */
+@media (max-width: 1200px) {
+  .branch-cards {
+    width: 94%;
+    gap: 25px;
+  }
+
+  .branch-card {
+    min-height: 420px;
+  }
+
+  .branch-card-image {
+    height: 420px;
+  }
+
+  .branch-card-body {
+    padding: 25px 20px;
+    gap: 15px;
+  }
+
+  .branch-card-body h3 {
+    font-size: 24px;
+  }
+
+  .branch-card-body p {
+    font-size: 15px;
+  }
+}
+
+/* Planshet */
+@media (max-width: 992px) {
+  .branch-cards {
+    grid-template-columns: 1fr;
+    max-width: 750px;
+    gap: 30px;
+  }
+
+  .branch-card {
+    min-height: 400px;
+  }
+
+  .branch-card-image {
+    height: 400px;
+  }
+
+  .branch-card-body {
+    padding: 35px;
+  }
+
+  .branch-card-body h3 {
+    font-size: 27px;
+  }
+
+  .branch-card-body p {
+    font-size: 17px;
+  }
+}
+
+/* Kichik planshet */
+@media (max-width: 768px) {
+  .branch-cards {
+    width: 92%;
+  }
+
+  .branch-card {
+    min-height: 360px;
+  }
+
+  .branch-card-image {
+    height: 360px;
+  }
+
+  .branch-card-body {
+    padding: 25px;
+    gap: 14px;
+  }
+
+  .branch-card-body h3 {
+    font-size: 23px;
+  }
+
+  .branch-card-body p {
+    font-size: 15px;
+  }
+
+  .branch-card-actions {
+    gap: 10px;
+  }
+}
+
+/* Telefon */
+@media (max-width: 576px) {
+  .branch-cards {
+    width: 92%;
+    gap: 25px;
+    margin: 30px auto;
+  }
+
+  .branch-card {
+    flex-direction: column;
+    min-height: auto;
+    border-radius: 22px;
+  }
+
+  .branch-card-image {
+    width: 100%;
+    min-width: 100%;
+    height: 280px;
+  }
+
+  .branch-card-body {
+    width: 100%;
+    padding: 25px 22px;
+    gap: 15px;
+  }
+
+  .branch-card-body h3 {
+    font-size: 24px;
+  }
+
+  .branch-card-body p {
+    font-size: 15px;
+  }
+
+  .branch-card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .branch-card-actions button,
+  .branch-card-actions a {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .branch-image-controls {
+    bottom: 12px;
+  }
+}
+
+/* Juda kichik telefonlar */
+@media (max-width: 380px) {
+  .branch-card-image {
+    height: 230px;
+  }
+
+  .branch-card-body {
+    padding: 20px 16px;
+  }
+
+  .branch-card-body h3 {
+    font-size: 21px;
+  }
+
+  .branch-card-actions {
+    flex-direction: column;
+  }
+
+  .branch-card-actions button,
+  .branch-card-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}
+

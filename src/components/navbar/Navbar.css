@@ -273,6 +273,68 @@
 
 .navbar.compact .nav-cta-mobile { width: 100%; height: 54px; font-size: 1rem; border-radius: 16px; }
 
+.lang-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.lang-select:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+}
+
+.lang-select svg {
+  width: 18px;
+  height: 18px;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.lang-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 8px 22px 8px 0;
+}
+
+.lang-select::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 17px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid #475569;
+  border-bottom: 1.8px solid #475569;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.lang-select:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.lang-select select option {
+  color: #1e293b;
+  background: white;
+}
 
 @media (max-width: 480px) {
   .logo img { height: 38px; }

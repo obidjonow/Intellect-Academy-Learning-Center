@@ -6,7 +6,7 @@ import logo from "../../assets/logo.png";
 import "../shared/shared.css";
 import "./Contact.css";
 
-const COURSE_KEYS = ["en", "kid", "ru", "ar", "it", "mat", "ment", "pre"];
+const COURSE_KEYS = ["en","ru", "ar", "it", "mat", "ment", "pre"];
 const BRANCH_KEYS = [["br.xon", "br.xon.a"], ["br.qoy", "br.qoy.a"]];
 
 // +998 (90) 123-45-67 ko‘rinishiga keltiradi

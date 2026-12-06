@@ -29,10 +29,6 @@ const Faq = () => {
           ))}
         </div>
 
-        <Reveal className="faq-price">
-          <div><h3>{t("faq.price")}</h3><span>{t("faq.priceSub")}</span></div>
-          <a href="#contact" className="sx-btn accent">{t("nav.enroll")}</a>
-        </Reveal>
 
         <Reveal className="sx-head faq-head">
           <h2>{t("faq.h3")} <span>{t("faq.h4")}</span></h2>

@@ -3,8 +3,7 @@ import { useLang } from "../../i18n/useLang";
 import "./Courses.css";
 import courseImage from "../../assets/boy.png";
 
-// Matnlar src/i18n/translations.js dagi "c.<kod>.t" (sarlavha) va "c.<kod>.d" (tavsif) kalitlarida
-const COURSE_KEYS = ["ar", "it", "en", "kid", "ru", "ment", "mat", "pre"];
+const COURSE_KEYS = ["ar", "it", "en", "ru", "ment", "mat", "pre"];
 
 const Courses = () => {
   const { t } = useLang();

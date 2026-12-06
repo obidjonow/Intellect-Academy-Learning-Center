@@ -1,62 +1,142 @@
-.tch { background: linear-gradient(180deg, var(--bg-soft), #fff 60%); }
-.tch-bg i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25; pointer-events: none; }
-.tch-bg i:first-child { width: 320px; height: 320px; background: var(--accent); top: 40px; left: -100px; }
-.tch-bg i:last-child { width: 360px; height: 360px; background: var(--primary); bottom: 0; right: -120px; }
-.tch .container { position: relative; z-index: 1; }
+/* ==========================================================================
+   USTOZLAR — premium profil kartalari + batafsil oynasi
+   ========================================================================== */
+.tch2 { position: relative; padding-block: var(--section-y, 100px); overflow: hidden; background: #fff; }
+.tch2 .container { position: relative; z-index: 1; }
 
-/* Direktor */
-.tch-director {
-  display: grid; grid-template-columns: 260px 1fr; align-items: center; gap: 36px; max-width: 820px; margin: 0 auto 44px;
-  padding: 28px 36px; border-radius: 32px; color: #fff; position: relative; overflow: hidden;
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary)); box-shadow: 0 26px 60px rgba(59, 63, 153, 0.3);
-}
-.tch-director::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--accent); opacity: 0.22; right: -70px; top: -90px; }
-.tch-dir-photo { position: relative; width: 220px; height: 220px; margin: 0 auto; }
-.tch-dir-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.9); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
-.tch-dir-badge { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 7px 16px; border-radius: 100px; font-size: 0.78rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), #ff9a2e); box-shadow: 0 10px 24px rgba(245, 124, 0, 0.45); }
-.tch-dir-info { position: relative; z-index: 1; }
-.tch-dir-info h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin: 10px 0 12px; color: #fff; }
-.tch-dir-info p { color: #c9cdf0; margin-top: 12px; }
-.tch-dir-chips span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 100px; background: rgba(255, 255, 255, 0.14); font-weight: 600; font-size: 0.88rem; }
-.tch-dir-info .tch-tag { background: rgba(255, 179, 92, 0.2); color: #ffd09a; }
+/* Yumshoq rangli fon */
+.tch2-mesh i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.22; pointer-events: none; }
+.tch2-mesh i:nth-child(1) { width: 420px; height: 420px; background: #f57c00; top: -80px; left: -140px; }
+.tch2-mesh i:nth-child(2) { width: 460px; height: 460px; background: #3b3f99; top: 38%; right: -180px; }
+.tch2-mesh i:nth-child(3) { width: 360px; height: 360px; background: #2dd4bf; bottom: -100px; left: 20%; opacity: 0.14; }
 
-/* Filtr */
-.tch-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 52px; }
-.tch-chip { border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer; padding: 10px 20px; border-radius: 100px; font-weight: 600; font-size: 0.9rem; transition: 0.25s; }
-.tch-chip:hover { color: var(--primary); border-color: var(--primary); }
-.tch-chip.on { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(59, 63, 153, 0.25); }
+/* Sarlavha */
+.tch2-head { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+.tch2-head h2 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+.tch2-head h2 span { color: var(--accent); }
+.tch2-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.tch2-facts span { padding: 9px 18px; border-radius: 100px; background: #fff; border: 1px solid var(--border); box-shadow: 0 8px 22px rgba(59, 63, 153, 0.07); font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+.tch2-facts b { color: var(--primary); font-weight: 800; margin-right: 2px; }
 
-/* Kartalar — rasm yumaloq va kichik, shuning uchun juda tiniq ko‘rinadi */
-.tch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 70px 22px; padding-top: 50px; }
-.tch-card { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 26px; padding: 0 20px 24px; text-align: center; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); transition: box-shadow 0.3s; }
-.tch-card:hover { box-shadow: 0 26px 54px rgba(59, 63, 153, 0.2); }
-.tch-top { position: absolute; left: 0; right: 0; top: 0; height: 74px; border-radius: 26px 26px 0 0; background: linear-gradient(135deg, var(--primary), #5a6be0); overflow: hidden; }
-.tch-top::after { content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; background: var(--accent); opacity: 0.35; right: -30px; top: -50px; }
-.tch-avatar { position: relative; z-index: 2; width: 128px; height: 128px; margin: 10px auto 0; transform: translateY(-50px); margin-bottom: -34px; }
-.tch-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2); transition: transform 0.5s; background: var(--bg-soft); }
-.tch-card:hover .tch-avatar img { transform: scale(1.06) rotate(-2deg); }
-.tch-body h3 { font-size: 1.02rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-.tch-tag { display: inline-block; padding: 4px 14px; border-radius: 100px; font-size: 0.76rem; font-weight: 700; background: rgba(245, 124, 0, 0.1); color: var(--accent); margin-bottom: 12px; }
-.tch-body p { display: flex; gap: 8px; align-items: flex-start; justify-content: center; font-size: 0.82rem; line-height: 1.45; }
-.tch-body p svg { color: var(--accent); flex: none; margin-top: 2px; }
-.tch-body p span { text-align: left; }
-
-@media (max-width: 760px) {
-  .tch-director { grid-template-columns: 1fr; text-align: center; padding: 28px 22px 32px; gap: 28px; }
-  .tch-dir-photo { width: 190px; height: 190px; }
-}
-@media (max-width: 640px) {
-  .tch-grid { grid-template-columns: repeat(2, 1fr); gap: 60px 12px; }
-  .tch-card { padding: 0 10px 18px; border-radius: 22px; }
-  .tch-top { height: 60px; border-radius: 22px 22px 0 0; }
-  .tch-avatar { width: 96px; height: 96px; transform: translateY(-40px); margin-bottom: -26px; }
-  .tch-body h3 { font-size: 0.88rem; }
-  .tch-body p { font-size: 0.72rem; }
+/* Umumiy belgi (yo‘nalish) */
+.tch2-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 100px;
+  font-size: 0.76rem; font-weight: 700; color: var(--c1, var(--primary));
+  background: color-mix(in srgb, var(--c1, #3b3f99) 10%, #fff);
 }
 
-.tch-more { display: flex; justify-content: center; margin-top: 52px; }
-.tch-more .sx-btn { padding-inline: 34px; }
-.tch-more-ic { font-size: 1.2rem; transition: transform 0.35s ease; }
-.tch-more-ic.up { transform: rotate(180deg); }
-@media (max-width: 1100px) { .tch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .tch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---------- Direktor ---------- */
+.tch2-director {
+  display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 24px; max-width: 900px; margin: 0 auto 56px;
+  border-radius: 34px; overflow: hidden; background: #fff; border: 1px solid var(--border); box-shadow: 0 30px 70px rgba(59, 63, 153, 0.16);
+}
+.tch2-dir-art {
+  position: relative; align-self: stretch; display: grid; place-items: center; padding: 38px 20px 46px; color: #fff; overflow: hidden;
+  background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18), transparent 45%), linear-gradient(145deg, #2e327d, #3b3f99 60%, #5a60d6);
+}
+.tch2-dir-art::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #f57c00; opacity: 0.28; right: -60px; bottom: -70px; }
+.tch2-dir-ring { position: relative; z-index: 1; width: 188px; height: 188px; padding: 6px; border-radius: 50%; background: conic-gradient(from 180deg, #ffb347, #f57c00, #ffe2b8, #ffb347); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); animation: tch2Spin 18s linear infinite; }
+.tch2-dir-ring img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 5px solid #fff; background: #fff; animation: tch2Spin 18s linear infinite reverse; }
+@keyframes tch2Spin { to { transform: rotate(360deg); } }
+.tch2-dir-badge { position: absolute; z-index: 2; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 7px 16px; border-radius: 100px; font-size: 0.78rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #f57c00, #ff9a2e); box-shadow: 0 10px 24px rgba(245, 124, 0, 0.45); }
+.tch2-dir-info { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 34px 28px 6px; text-align: left; }
+.tch2-dir-info h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; color: var(--dark, #0f172a); margin: 12px 0 10px; letter-spacing: -0.01em; }
+.tch2-dir-edu { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 14px; background: rgba(245, 124, 0, 0.1); color: #c2620a; font-weight: 700; font-size: 0.9rem; }
+.tch2-dir-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 13px 22px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 0.92rem; color: #fff; background: linear-gradient(135deg, #3b3f99, #5a60d6); box-shadow: 0 12px 28px rgba(59, 63, 153, 0.3); transition: 0.3s; }
+.tch2-dir-cta:hover { transform: translateY(-3px); }
+
+/* ---------- Yo‘nalish tablari ---------- */
+.tch2-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 44px; }
+.tch2-tab {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 100px; cursor: pointer;
+  border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 0.88rem; font-weight: 600; transition: 0.25s;
+}
+.tch2-tab i { font-style: normal; font-size: 1rem; }
+.tch2-tab em { font-style: normal; min-width: 24px; padding: 2px 8px; border-radius: 100px; font-size: 0.72rem; font-weight: 800; background: rgba(59, 63, 153, 0.08); color: var(--primary); }
+.tch2-tab:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
+.tch2-tab.on { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 12px 26px rgba(59, 63, 153, 0.3); }
+.tch2-tab.on em { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+/* ---------- Kartalar ---------- */
+.tch2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.tch2-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+  padding: 0 18px 22px; border-radius: 28px; border: 1px solid var(--border); background: #fff; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); transition: box-shadow 0.35s, border-color 0.35s;
+}
+.tch2-card:hover { border-color: color-mix(in srgb, var(--c1) 30%, #fff); box-shadow: 0 28px 56px color-mix(in srgb, var(--c1) 26%, transparent); }
+.tch2-card::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--c1), var(--c2)); transform: scaleX(0); transform-origin: left; transition: transform 0.45s ease; }
+.tch2-card:hover::after { transform: scaleX(1); }
+.tch2-cover { position: relative; align-self: stretch; height: 92px; margin-inline: -18px; background: linear-gradient(135deg, var(--c1), var(--c2)); overflow: hidden; }
+.tch2-cover::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.4px, transparent 1.6px); background-size: 16px 16px; opacity: 0.6; }
+.tch2-cover em { position: absolute; right: 12px; top: 6px; font-style: normal; font-size: 2.6rem; opacity: 0.35; transform: rotate(12deg); transition: transform 0.5s; }
+.tch2-card:hover .tch2-cover em { transform: rotate(-6deg) scale(1.15); }
+.tch2-avatar { position: relative; z-index: 1; width: 112px; height: 112px; margin-top: -56px; padding: 4px; border-radius: 50%; background: #fff; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); transition: transform 0.45s; }
+.tch2-card:hover .tch2-avatar { transform: scale(1.06); }
+.tch2-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; display: block; background: var(--bg-soft); }
+.tch2-name { margin-top: 14px; font-size: 1.02rem; font-weight: 800; color: var(--dark, #0f172a); line-height: 1.25; }
+.tch2-card .tch2-pill { margin-top: 10px; }
+.tch2-edu { display: flex; gap: 8px; align-items: flex-start; justify-content: center; margin-top: 12px; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.tch2-edu svg { flex: none; margin-top: 2px; color: var(--c1); }
+.tch2-edu span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left; }
+.tch2-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; font-size: 0.8rem; font-weight: 700; color: var(--c1); opacity: 0; transform: translateY(6px); transition: 0.3s; }
+.tch2-card:hover .tch2-more, .tch2-card:focus-visible .tch2-more { opacity: 1; transform: none; }
+
+.tch2-showall { display: flex; justify-content: center; margin-top: 48px; }
+.tch2-showall .sx-btn { padding-inline: 34px; }
+.tch2-chev { font-size: 1.2rem; transition: transform 0.35s ease; }
+.tch2-chev.up { transform: rotate(180deg); }
+
+/* ---------- Profil oynasi ---------- */
+.tch2-modal { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 16px; background: rgba(10, 14, 40, 0.72); backdrop-filter: blur(6px); }
+.tch2-sheet { position: relative; width: min(820px, 100%); max-height: 94vh; display: grid; grid-template-columns: 300px 1fr; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45); text-align: left; }
+.tch2-sheet-art { position: relative; display: grid; place-items: center; padding: 34px 20px; background: linear-gradient(150deg, var(--c1), var(--c2)); overflow: hidden; }
+.tch2-sheet-art::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.4px, transparent 1.6px); background-size: 18px 18px; opacity: 0.55; }
+.tch2-sheet-emoji { position: absolute; right: 14px; bottom: 6px; font-size: 5rem; opacity: 0.25; transform: rotate(-10deg); }
+.tch2-sheet-photo { position: relative; width: 210px; height: 210px; padding: 6px; border-radius: 50%; background: #fff; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3); }
+.tch2-sheet-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; display: block; }
+.tch2-sheet-body { position: relative; padding: 34px 34px 26px; display: flex; flex-direction: column; align-items: flex-start; overflow-y: auto; }
+.tch2-sheet-body h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; color: var(--dark, #0f172a); margin: 12px 0 18px; letter-spacing: -0.01em; }
+.tch2-x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border: 0; border-radius: 12px; display: grid; place-items: center; font-size: 22px; cursor: pointer; color: var(--primary); background: rgba(59, 63, 153, 0.08); transition: 0.25s; }
+.tch2-x:hover { background: #f57c00; color: #fff; }
+.tch2-sheet dl { display: grid; gap: 12px; width: 100%; margin: 0 0 24px; }
+.tch2-sheet dl div { padding: 14px 16px; border-radius: 16px; background: var(--bg-soft); }
+.tch2-sheet dt { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.tch2-sheet dd { margin: 0; font-weight: 600; color: var(--dark, #0f172a); line-height: 1.45; }
+.tch2-sheet-actions { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.tch2-tg { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 0.92rem; color: var(--primary); background: rgba(59, 63, 153, 0.08); transition: 0.25s; }
+.tch2-tg:hover { background: rgba(59, 63, 153, 0.15); transform: translateY(-2px); }
+.tch2-nav { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 22px; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.tch2-nav button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 12px; display: grid; place-items: center; font-size: 20px; cursor: pointer; background: #fff; color: var(--primary); transition: 0.25s; }
+.tch2-nav button:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- Moslashuv ---------- */
+@media (max-width: 1100px) { .tch2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .tch2-director { grid-template-columns: 1fr; gap: 0; text-align: center; }
+  .tch2-dir-info { padding: 26px 22px 30px; align-items: center; text-align: center; }
+  .tch2-dir-art { padding: 34px 20px 50px; }
+  .tch2-sheet { grid-template-columns: 1fr; overflow-y: auto; }
+  .tch2-sheet-art { padding: 26px 20px; }
+  .tch2-sheet-photo { width: 150px; height: 150px; }
+  .tch2-sheet-body { padding: 24px 22px 22px; overflow: visible; }
+  .tch2-x { position: fixed; top: 14px; right: 14px; z-index: 5; background: rgba(255, 255, 255, 0.94); }
+}
+@media (max-width: 700px) { .tch2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 560px) {
+  .tch2-modal { padding: 0; align-items: end; }
+  .tch2-sheet { border-radius: 26px 26px 0 0; max-height: 96vh; }
+  .tch2-sheet-actions .sx-btn, .tch2-tg { flex: 1 1 100%; justify-content: center; }
+  .tch2-tabs { gap: 8px; }
+  .tch2-tab { padding: 8px 12px; font-size: 0.8rem; }
+  .tch2-card { padding: 0 12px 18px; border-radius: 22px; }
+  .tch2-cover { height: 70px; margin-inline: -12px; }
+  .tch2-cover em { font-size: 2rem; }
+  .tch2-avatar { width: 88px; height: 88px; margin-top: -44px; }
+  .tch2-name { font-size: 0.9rem; margin-top: 10px; }
+  .tch2-edu { font-size: 0.72rem; }
+  .tch2-more { display: none; }
+  .tch2-facts span { font-size: 0.78rem; padding: 8px 14px; }
+}
+@media (hover: none) { .tch2-more { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tch2-dir-ring, .tch2-dir-ring img { animation: none; } }

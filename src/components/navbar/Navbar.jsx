@@ -16,7 +16,6 @@ const MENU_ITEMS = [
   { key: "nav.contact", link: "#contact" },
 ];
 
-// Til tanlash (uz / ru / en)
 const LangSelect = () => {
   const { lang, setLang, t } = useLang();
   return (
