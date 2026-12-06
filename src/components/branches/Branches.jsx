@@ -7,12 +7,12 @@ import { BRANCHES, embedUrl, openUrl, routeUrl } from "../../data/branches";
 import "./Branches.css";
 import massiv from "../../assets/photo_2026-03-23_16-54-02.jpg";
 import honabot from "../../assets/photo_2026-03-23_16-54-03.jpg";
-import xonBuilding from "../../assets/buildings/xonobod-branch.jpg";
-import qoyBuilding from "../../assets/buildings/qoyliq-branch.jpg";
+import qoyBuilding from "../../assets/buildings/xonobod-branch.jpg";
+import xonBuilding from "../../assets/buildings/qoyliq-branch.jpg";
 
 const GALLERY = {
-  xon: [massiv, xonBuilding],
-  qoy: [honabot, qoyBuilding,],
+  xon: [massiv, qoyBuilding],
+  qoy: [honabot, xonBuilding,],
 };
 
 const Branches = () => {

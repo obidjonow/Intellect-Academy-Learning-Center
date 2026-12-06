@@ -12,15 +12,15 @@ import "./Teachers.css";
 const photos = import.meta.glob("../../assets/teachers/*.jpg", { eager: true, import: "default" });
 const photoOf = (slug) => photos[`../../assets/teachers/${slug}.jpg`];
 
-// Har bir yo‘nalishning o‘z rangi va belgisi bor — ota-ona kerakli ustozni tez topadi
+// Yo‘nalish belgisi faqat tablarda; kartalar bitta brend rangida (ko‘k + to‘q sariq)
 const SUBJECT = {
-  en: { icon: "💬", c1: "#3b3f99", c2: "#6a72e8" },
-  ar: { icon: "🕌", c1: "#0f766e", c2: "#2dd4bf" },
-  it: { icon: "💻", c1: "#6d28d9", c2: "#a78bfa" },
-  ment: { icon: "🧠", c1: "#be185d", c2: "#f472b6" },
-  mat: { icon: "📐", c1: "#c2410c", c2: "#fbbf24" },
-  ru: { icon: "📖", c1: "#b91c1c", c2: "#fb7185" },
-  kid: { icon: "🧸", c1: "#0369a1", c2: "#38bdf8" },
+  en: { icon: "💬", c1: "#3b3f99", c2: "#5a6be0" },
+  ar: { icon: "🕌", c1: "#3b3f99", c2: "#5a6be0" },
+  it: { icon: "💻", c1: "#3b3f99", c2: "#5a6be0" },
+  ment: { icon: "🧠", c1: "#3b3f99", c2: "#5a6be0" },
+  mat: { icon: "📐", c1: "#3b3f99", c2: "#5a6be0" },
+  ru: { icon: "📖", c1: "#3b3f99", c2: "#5a6be0" },
+  kid: { icon: "🧸", c1: "#3b3f99", c2: "#5a6be0" },
 };
 const colorVars = (code) => ({ "--c1": SUBJECT[code].c1, "--c2": SUBJECT[code].c2 });
 
@@ -34,7 +34,7 @@ const Teachers = () => {
   const [openIdx, setOpenIdx] = useState(null); // profil oynasi (team ichidagi indeks)
 
   const director = TEACHERS.find((x) => x.director);
-  const everyone = useMemo(() => TEACHERS.filter((x) => !x.director), []);
+  const everyone = TEACHERS; // direktor ham oddiy ustoz sifatida ro‘yxatda (Hammasi + Ingliz tili)
   const team = useMemo(() => everyone.filter((x) => filter === "all" || x.s === filter), [everyone, filter]);
   const visible = expanded ? team : team.slice(0, INITIAL_COUNT);
   const countOf = (code) => (code === "all" ? everyone.length : everyone.filter((x) => x.s === code).length);
@@ -72,6 +72,11 @@ const Teachers = () => {
           <div className="sx-badge">{t("tch.badge")}</div>
           <h2>{t("tch.h1")} <span>{t("tch.h2")}</span></h2>
           <p>{t("tch.p")}</p>
+          <div className="tch2-facts">
+            <span><b>25+</b> {t("hero.s3")}</span>
+            <span><b>7</b> {t("hero.s2")}</span>
+            <span><b>IELTS 8+</b> {t("tch.director")}</span>
+          </div>
         </Reveal>
 
         {/* DIREKTOR */}
@@ -84,7 +89,7 @@ const Teachers = () => {
               <span className="tch2-dir-badge"><FaStar /> {t("tch.director")}</span>
             </div>
             <div className="tch2-dir-info">
-              <span className="tch2-pill" style={colorVars(director.s)}>{SUBJECT[director.s].icon} {t(`f.${director.s}`)}</span>
+              <span className="tch2-pill">{t(`f.${director.s}`)}</span>
               <h3>{director.name}</h3>
               <p className="tch2-dir-edu"><FaGraduationCap /> {t("edu.ielts")}</p>
               <a href="#contact" className="tch2-dir-cta">{t("nav.enroll")} <FiArrowUpRight /></a>
@@ -126,10 +131,10 @@ const Teachers = () => {
                 onClick={() => setOpenIdx(team.indexOf(x))}
                 aria-label={x.name}
               >
-                <span className="tch2-cover"><em>{SUBJECT[x.s].icon}</em></span>
+                <span className="tch2-cover">{x.director && <b className="tch2-dirtag"><FaStar /> {t("tch.director")}</b>}</span>
                 <span className="tch2-avatar"><img src={photoOf(x.photo)} alt="" loading="lazy" /></span>
                 <span className="tch2-name">{x.name}</span>
-                <span className="tch2-pill">{SUBJECT[x.s].icon} {t(`f.${x.s}`)}</span>
+                <span className="tch2-pill">{t(`f.${x.s}`)}</span>
                 <span className="tch2-edu"><FaGraduationCap /> <span>{edu(x)}</span></span>
                 <span className="tch2-more">{t("tch.more")} <FiArrowUpRight /></span>
               </motion.button>
@@ -165,12 +170,11 @@ const Teachers = () => {
               aria-label={current.name}
             >
               <div className="tch2-sheet-art">
-                <span className="tch2-sheet-emoji">{SUBJECT[current.s].icon}</span>
                 <div className="tch2-sheet-photo"><img src={photoOf(current.photo)} alt={current.name} /></div>
               </div>
               <div className="tch2-sheet-body">
                 <button type="button" className="tch2-x" onClick={() => setOpenIdx(null)} aria-label={t("br.close")}><FiX /></button>
-                <span className="tch2-pill">{SUBJECT[current.s].icon} {t(`f.${current.s}`)}</span>
+                <span className="tch2-pill">{t(`f.${current.s}`)}</span>
                 <h3>{current.name}</h3>
 
                 <dl>

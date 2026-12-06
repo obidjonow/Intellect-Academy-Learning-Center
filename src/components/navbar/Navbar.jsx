@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { FiMenu, FiX, FiPhone, FiGlobe } from "react-icons/fi";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiMenu, FiX, FiPhone, FiGlobe, FiChevronDown, FiCheck } from "react-icons/fi";
 import logo from "../../assets/logo.png";
 import { useLang } from "../../i18n/useLang";
 import "./Navbar.css";
@@ -16,17 +17,91 @@ const MENU_ITEMS = [
   { key: "nav.contact", link: "#contact" },
 ];
 
-const LangSelect = () => {
+// Til tanlash: kompyuterda chiroyli ochiladigan menyu, telefon menyusida 3 ta tugma
+const LANGS = [
+  { code: "uz", short: "UZ", name: "O‘zbekcha" },
+  { code: "ru", short: "RU", name: "Русский" },
+  { code: "en", short: "EN", name: "English" },
+];
+
+const LangSelect = ({ variant = "dropdown" }) => {
   const { lang, setLang, t } = useLang();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const current = LANGS.find((l) => l.code === lang) || LANGS[0];
+
+  // Tashqariga bosilsa yoki Esc bosilsa yopiladi
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  if (variant === "segmented") {
+    return (
+      <div className="lang-seg" role="group" aria-label={t("nav.lang")}>
+        {LANGS.map((l) => (
+          <button key={l.code} type="button" className={l.code === lang ? "on" : ""} onClick={() => setLang(l.code)}>
+            <b>{l.short}</b>
+            <span>{l.name}</span>
+          </button>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <label className="lang-select">
-      <FiGlobe aria-hidden="true" />
-      <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label={t("nav.lang")}>
-        <option value="uz">UZ · O‘zbekcha</option>
-        <option value="ru">RU · Русский</option>
-        <option value="en">EN · English</option>
-      </select>
-    </label>
+    <div className="lang-dd" ref={ref}>
+      <button
+        type="button"
+        className={`lang-btn ${open ? "open" : ""}`}
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={t("nav.lang")}
+      >
+        <FiGlobe aria-hidden="true" />
+        <b>{current.short}</b>
+        <span>{current.name}</span>
+        <FiChevronDown className="lang-chev" aria-hidden="true" />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            className="lang-menu"
+            role="listbox"
+            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={{ duration: 0.18 }}
+          >
+            {LANGS.map((l) => (
+              <li key={l.code} role="option" aria-selected={l.code === lang}>
+                <button
+                  type="button"
+                  className={l.code === lang ? "on" : ""}
+                  onClick={() => {
+                    setLang(l.code);
+                    setOpen(false);
+                  }}
+                >
+                  <i>{l.short}</i>
+                  <span>{l.name}</span>
+                  {l.code === lang && <FiCheck aria-hidden="true" />}
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
@@ -115,7 +190,7 @@ const Navbar = () => {
 
           {/* MOBILE EXTRA ACTIONS */}
           <div className="mobile-extra">
-            <LangSelect />
+            <LangSelect variant="segmented" />
             <a href="tel:+998334325555" className="phone-link">
               <FiPhone /> +998 33 432 55 55
             </a>
