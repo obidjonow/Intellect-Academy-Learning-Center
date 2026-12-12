@@ -206,6 +206,19 @@ html { scrollbar-width: thin; scrollbar-color: #b6b9e6 transparent; }
   html { font-size: 17px; }
 }
 
+/* ---------- 12.5 KATAKCHA FON — butun sayt bo‘ylab ---------- */
+/* Katakcha chiziqlar <body> da (index.css). Hero shaffof bo‘lgani uchun ko‘rinadi,
+   boshqa bo‘limlar o‘zining oq/rangli fonini ustiga yopib qo‘ygan edi. Endi hammasi shaffof. */
+.about,
+.courses,
+.tch2,
+.branches-map-section,
+.reviews,
+.sx,
+.sx.soft {
+  background: transparent !important;
+}
+
 /* ---------- 13. HARAKATNI KAMAYTIRISH ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }

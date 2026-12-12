@@ -14,13 +14,13 @@ const photoOf = (slug) => photos[`../../assets/teachers/${slug}.jpg`];
 
 // Yo‘nalish belgisi faqat tablarda; kartalar bitta brend rangida (ko‘k + to‘q sariq)
 const SUBJECT = {
-  en: { icon: "💬", c1: "#3b3f99", c2: "#5a6be0" },
-  ar: { icon: "🕌", c1: "#3b3f99", c2: "#5a6be0" },
-  it: { icon: "💻", c1: "#3b3f99", c2: "#5a6be0" },
-  ment: { icon: "🧠", c1: "#3b3f99", c2: "#5a6be0" },
-  mat: { icon: "📐", c1: "#3b3f99", c2: "#5a6be0" },
-  ru: { icon: "📖", c1: "#3b3f99", c2: "#5a6be0" },
-  kid: { icon: "🧸", c1: "#3b3f99", c2: "#5a6be0" },
+  en: { c1: "#3b3f99", c2: "#5a6be0" },
+  ar: { c1: "#3b3f99", c2: "#5a6be0" },
+  it: { c1: "#3b3f99", c2: "#5a6be0" },
+  ment: { c1: "#3b3f99", c2: "#5a6be0" },
+  mat: { c1: "#3b3f99", c2: "#5a6be0" },
+  ru: { c1: "#3b3f99", c2: "#5a6be0" },
+  kid: { c1: "#3b3f99", c2: "#5a6be0" },
 };
 const colorVars = (code) => ({ "--c1": SUBJECT[code].c1, "--c2": SUBJECT[code].c2 });
 
@@ -75,7 +75,6 @@ const Teachers = () => {
           <div className="tch2-facts">
             <span><b>25+</b> {t("hero.s3")}</span>
             <span><b>7</b> {t("hero.s2")}</span>
-            <span><b>IELTS 8+</b> {t("tch.director")}</span>
           </div>
         </Reveal>
 
